@@ -1,0 +1,13 @@
+appId: com.apple.Preferences
+name: Відкриття інформації про iPhone
+---
+# Мова симулятора — English. Початковий екран — головне меню Settings.
+- launchApp
+- scrollUntilVisible:
+    element:
+      text: "General"
+    direction: DOWN
+- tapOn: "General"
+- tapOn: "About"
+- assertVisible: "iOS Version"
+- assertVisible: "Model Name"
