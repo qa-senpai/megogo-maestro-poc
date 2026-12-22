@@ -1,0 +1,14 @@
+appId: ua.practice.cinema
+---
+- runFlow:
+    file: details.yaml
+    env:
+      SOURCE: hero-orbit
+      TITLE: Орбіта
+- assertVisible:
+    id: timeline
+    text: '0[\s\p{Zs}]*%'
+- tapOn:
+    id: play
+- assertVisible:
+    id: pause

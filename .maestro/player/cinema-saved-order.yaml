@@ -1,0 +1,55 @@
+appId: ua.practice.cinema
+name: C15 Порядок обраного та видалення однієї з двох позицій
+tags: [regression]
+---
+- launchApp:
+    stopApp: true
+- tapOn:
+    id: tab-saved
+- runFlow: subflows/empty-saved.yaml
+- tapOn:
+    id: tab-tv
+- runFlow:
+    file: subflows/details.yaml
+    env:
+      SOURCE: card-sport
+      TITLE: Київ — Львів
+- runFlow: subflows/save.yaml
+- tapOn:
+    id: tab-home
+- runFlow:
+    file: subflows/details.yaml
+    env:
+      SOURCE: hero-orbit
+      TITLE: Орбіта
+- runFlow: subflows/save.yaml
+- tapOn:
+    id: tab-saved
+- assertVisible:
+    id: card-orbit
+    leftOf:
+      id: card-sport
+- runFlow:
+    file: subflows/details.yaml
+    env:
+      SOURCE: card-orbit
+      TITLE: Орбіта
+- tapOn:
+    id: remove-favorite
+- tapOn:
+    id: back
+- assertVisible:
+    id: card-sport
+- assertNotVisible:
+    id: card-orbit
+- assertNotVisible:
+    id: empty
+- tapOn:
+    id: tab-tv
+- runFlow:
+    file: subflows/details.yaml
+    env:
+      SOURCE: card-sport
+      TITLE: Київ — Львів
+- assertVisible:
+    id: remove-favorite

@@ -1,0 +1,49 @@
+appId: ua.practice.cinema
+name: C09 Усі категорії та відновлення каталогу
+tags: [regression]
+---
+- launchApp:
+    stopApp: true
+- tapOn:
+    id: filter-Фільми
+- assertVisible:
+    id: card-orbit
+- assertVisible:
+    id: card-summer
+- assertNotVisible:
+    id: "card-(shadow|sport|fox)"
+- assertNotVisible:
+    id: "hero-.*"
+- tapOn:
+    id: filter-Серіали
+- runFlow: subflows/series.yaml
+# Горизонтальний жест у рядку фільтрів, а не в каруселі.
+- swipe:
+    from:
+      id: filter-Серіали
+    direction: LEFT
+- tapOn:
+    id: filter-Мультфільми
+- assertVisible:
+    id: card-fox
+- assertNotVisible:
+    id: "card-(orbit|shadow|sport|summer)"
+- assertNotVisible:
+    id: "hero-.*"
+- tapOn:
+    id: filter-Спорт
+- assertVisible:
+    id: card-sport
+- assertNotVisible:
+    id: "card-(orbit|shadow|fox|summer)"
+- assertNotVisible:
+    id: "hero-.*"
+- swipe:
+    from:
+      id: filter-Мультфільми
+    direction: RIGHT
+- tapOn:
+    id: filter-Усе
+- assertVisible:
+    id: hero-orbit
+- runFlow: subflows/catalog.yaml

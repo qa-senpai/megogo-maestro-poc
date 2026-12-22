@@ -1,0 +1,26 @@
+appId: ua.practice.cinema
+name: C13 Збереження пошуку після деталей і ТБ
+tags: [regression]
+---
+- launchApp:
+    stopApp: true
+- runFlow:
+    file: subflows/search.yaml
+    env:
+      ENTRY: tab-search
+      QUERY: ки
+- runFlow: subflows/kyiv.yaml
+- runFlow:
+    file: subflows/details.yaml
+    env:
+      SOURCE: card-shadow
+      TITLE: Тіні Києва
+- tapOn:
+    id: back
+- runFlow: subflows/kyiv.yaml
+- tapOn:
+    id: tab-tv
+- runFlow: subflows/tv.yaml
+- tapOn:
+    id: tab-search
+- runFlow: subflows/kyiv.yaml

@@ -1,3 +1,6 @@
 .tools/
 .DS_Store
 reports/
+
+.build/
+xcuserdata/

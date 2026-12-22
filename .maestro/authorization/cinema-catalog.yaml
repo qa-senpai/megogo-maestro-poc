@@ -1,0 +1,19 @@
+appId: ua.practice.cinema
+name: C08 Каталог і остання картка
+tags: [regression]
+---
+- launchApp:
+    stopApp: true
+- runFlow: subflows/catalog.yaml
+- runFlow:
+    file: subflows/details.yaml
+    env:
+      SOURCE: card-summer
+      TITLE: Смак літа
+- tapOn:
+    id: back
+- scrollUntilVisible:
+    element:
+      id: hero-orbit
+    direction: UP
+- assertVisible: Популярне зараз

@@ -1,0 +1,10 @@
+appId: ua.practice.cinema
+---
+- swipe:
+    from:
+      id: ${CURRENT}
+      point: "95%,50%"
+    direction: LEFT
+    duration: 300
+- assertVisible:
+    id: ${NEXT}

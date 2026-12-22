@@ -1,0 +1,45 @@
+appId: ua.practice.cinema
+name: C18 Рух, пауза й продовження з тієї самої позиції
+tags: [player]
+---
+- launchApp:
+    stopApp: true
+- runFlow: subflows/start-player.yaml
+# Даємо прогресу відійти від нуля, щоб виявити скидання при продовженні.
+- extendedWaitUntil:
+    visible:
+      id: timeline
+      text: '([4-9]|[1-9][0-9])[\s\p{Zs}]*%'
+    timeout: 12000
+- tapOn:
+    id: pause
+- assertVisible:
+    id: play
+- copyTextFrom:
+    id: timeline
+- evalScript: ${output.paused = maestro.copiedText}
+- assertTrue: ${parseInt(output.paused, 10) >= 4}
+# Вибірки протягом трьох тактів таймера плеєра.
+- evalScript: ${output.until = Date.now() + 1500}
+- repeat:
+    while:
+      true: ${Date.now() < output.until}
+    commands:
+      - assertVisible:
+          id: timeline
+          text: ${output.paused}
+- assertVisible:
+    id: timeline
+    text: ${output.paused}
+- tapOn:
+    id: play
+- assertVisible:
+    id: pause
+- extendedWaitUntil:
+    notVisible:
+      id: timeline
+      text: ${output.paused}
+    timeout: 6000
+- copyTextFrom:
+    id: timeline
+- assertTrue: ${parseInt(maestro.copiedText, 10) > parseInt(output.paused, 10)}

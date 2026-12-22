@@ -1,0 +1,31 @@
+appId: ua.practice.cinema
+name: C19 Перемотування, завершення й повторний запуск
+tags: [player]
+---
+- launchApp:
+    stopApp: true
+- runFlow: subflows/start-player.yaml
+# Початок жесту на ручці Slider біля лівого краю.
+- swipe:
+    from:
+      id: timeline
+      point: "5%,50%"
+    direction: RIGHT
+    duration: 700
+- assertVisible:
+    id: timeline
+    text: '(9[0-9]|100)[\s\p{Zs}]*%'
+- extendedWaitUntil:
+    visible:
+      id: play
+    timeout: 15000
+- assertVisible:
+    id: timeline
+    text: '100[\s\p{Zs}]*%'
+- tapOn:
+    id: play
+- assertVisible:
+    id: pause
+- assertVisible:
+    id: timeline
+    text: '[0-9][\s\p{Zs}]*%'

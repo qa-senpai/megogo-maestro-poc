@@ -14,7 +14,7 @@ setup:
 	@$(MAESTRO) --version
 
 check: setup
-	@$(MAESTRO) check-syntax $(FLOW)
+	@$(MAESTRO) check-syntax .maestro/*.yaml .maestro/subflows/*.yaml
 
 doctor: check
 	@xcrun --find simctl >/dev/null 2>&1 || { echo "Потрібен повний Xcode. Див. README.md."; exit 1; }
@@ -22,3 +22,20 @@ doctor: check
 
 test: doctor
 	@$(MAESTRO) --platform ios test $(FLOW)
+
+.PHONY: app practice
+app: doctor
+	xcodebuild -project Cinema.xcodeproj -scheme Cinema -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath .build build
+	xcrun simctl install booted .build/Build/Products/Debug-iphonesimulator/Cinema.app
+	xcrun simctl launch booted ua.practice.cinema
+
+practice: app
+	@$(MAESTRO) --platform ios test .maestro/cinema.yaml
+
+.PHONY: smoke regression player cinema
+smoke: TAGS := --include-tags=smoke
+regression: TAGS := --include-tags=smoke,regression
+player: TAGS := --include-tags=player
+smoke regression player cinema: app
+	@mkdir -p reports
+	@$(MAESTRO) --platform ios test $(TAGS) --format JUNIT --output reports/$@.xml .maestro/cinema*.yaml

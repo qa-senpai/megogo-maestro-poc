@@ -1,0 +1,21 @@
+appId: ua.practice.cinema
+name: C12 Регістр, крайні пробіли та запит із самих пробілів
+tags: [regression]
+---
+- launchApp:
+    stopApp: true
+- runFlow:
+    file: subflows/search.yaml
+    env:
+      ENTRY: tab-search
+      QUERY: "  ТіНі  "
+- runFlow: subflows/series.yaml
+- tapOn:
+    id: search-input
+- eraseText: 8
+- inputText: "   "
+- assertVisible:
+    id: search-input
+    text: " {3}"
+- hideKeyboard
+- runFlow: subflows/catalog.yaml

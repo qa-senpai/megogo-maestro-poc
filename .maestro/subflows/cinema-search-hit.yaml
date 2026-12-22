@@ -1,0 +1,21 @@
+appId: ua.practice.cinema
+name: C05 Пошук за частиною назви
+tags: [smoke]
+---
+- launchApp:
+    stopApp: true
+- runFlow:
+    file: subflows/search.yaml
+    env:
+      ENTRY: open-search
+      QUERY: літа
+- assertVisible:
+    id: card-summer
+- assertNotVisible:
+    id: "card-(orbit|shadow|fox|sport)"
+- runFlow:
+    file: subflows/details.yaml
+    env:
+      SOURCE: card-summer
+      TITLE: Смак літа
+- assertVisible: ".*Романтика.*"

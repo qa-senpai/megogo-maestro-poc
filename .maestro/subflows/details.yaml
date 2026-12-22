@@ -1,0 +1,11 @@
+appId: ua.practice.cinema
+---
+- tapOn:
+    id: ${SOURCE}
+- assertVisible:
+    id: detail-title
+    text: ${TITLE}
+- assertVisible:
+    id: back
+- assertVisible:
+    id: play

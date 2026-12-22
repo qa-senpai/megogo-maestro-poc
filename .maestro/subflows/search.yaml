@@ -1,0 +1,12 @@
+appId: ua.practice.cinema
+---
+- tapOn:
+    id: ${ENTRY}
+- assertVisible: "Результати пошуку"
+- tapOn:
+    id: search-input
+- inputText: ${QUERY}
+- assertVisible:
+    id: search-input
+    text: ${QUERY}
+- hideKeyboard

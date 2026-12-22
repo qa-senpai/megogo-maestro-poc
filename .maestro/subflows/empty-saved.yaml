@@ -1,0 +1,7 @@
+appId: ua.practice.cinema
+---
+- assertVisible:
+    id: empty
+    text: Додайте фільм за допомогою закладки
+- assertNotVisible:
+    id: "card-.*"

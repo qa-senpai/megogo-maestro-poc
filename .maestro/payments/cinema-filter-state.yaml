@@ -1,0 +1,24 @@
+appId: ua.practice.cinema
+name: C14 Незалежність фільтра головної від пошуку
+tags: [regression]
+---
+- launchApp:
+    stopApp: true
+- tapOn:
+    id: filter-Серіали
+- runFlow:
+    file: subflows/details.yaml
+    env:
+      SOURCE: card-shadow
+      TITLE: Тіні Києва
+- tapOn:
+    id: back
+- runFlow: subflows/series.yaml
+- tapOn:
+    id: tab-search
+- assertVisible:
+    id: search-input
+- runFlow: subflows/catalog.yaml
+- tapOn:
+    id: tab-home
+- runFlow: subflows/series.yaml

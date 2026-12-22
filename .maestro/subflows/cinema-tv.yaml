@@ -1,0 +1,18 @@
+appId: ua.practice.cinema
+name: C07 ТБ та повернення з прямого ефіру
+tags: [smoke]
+---
+- launchApp:
+    stopApp: true
+- tapOn:
+    id: tab-tv
+- runFlow: subflows/tv.yaml
+- runFlow:
+    file: subflows/details.yaml
+    env:
+      SOURCE: card-sport
+      TITLE: Київ — Львів
+- assertVisible: ".*Прямий ефір.*Футбол.*"
+- tapOn:
+    id: back
+- runFlow: subflows/tv.yaml

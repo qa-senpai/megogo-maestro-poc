@@ -1,0 +1,28 @@
+appId: ua.practice.cinema
+---
+- assertNotVisible:
+    id: empty
+- scrollUntilVisible:
+    element:
+      id: card-orbit
+    direction: DOWN
+- assertVisible:
+    id: card-shadow
+    rightOf:
+      id: card-orbit
+- scrollUntilVisible:
+    element:
+      id: card-fox
+    direction: DOWN
+- assertVisible:
+    id: card-sport
+    rightOf:
+      id: card-fox
+- scrollUntilVisible:
+    element:
+      id: card-summer
+    direction: DOWN
+- assertVisible:
+    id: card-summer
+    below:
+      id: card-fox

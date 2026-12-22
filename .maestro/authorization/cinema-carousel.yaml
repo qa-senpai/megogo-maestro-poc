@@ -1,0 +1,30 @@
+appId: ua.practice.cinema
+name: C10 Перегортання банерів і повернення з деталей
+tags: [regression]
+---
+- launchApp:
+    stopApp: true
+- runFlow:
+    file: subflows/next-hero.yaml
+    env:
+      CURRENT: hero-orbit
+      NEXT: hero-shadow
+- runFlow:
+    file: subflows/details.yaml
+    env:
+      SOURCE: hero-shadow
+      TITLE: Тіні Києва
+- assertVisible: ".*Детектив.*8 серій.*"
+- tapOn:
+    id: back
+- runFlow:
+    file: subflows/next-hero.yaml
+    env:
+      CURRENT: hero-shadow
+      NEXT: hero-fox
+- runFlow:
+    file: subflows/details.yaml
+    env:
+      SOURCE: hero-fox
+      TITLE: Лис і небо
+- assertVisible: ".*Пригоди.*"

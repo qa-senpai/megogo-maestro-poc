@@ -1,0 +1,11 @@
+appId: ua.practice.cinema
+---
+- assertVisible:
+    id: search-input
+    text: ки
+- assertVisible:
+    id: card-shadow
+- assertVisible:
+    id: card-sport
+- assertNotVisible:
+    id: "card-(orbit|fox|summer)"

@@ -1,0 +1,8 @@
+appId: ua.practice.cinema
+---
+- tapOn:
+    id: add-favorite
+- assertVisible:
+    id: remove-favorite
+- tapOn:
+    id: back

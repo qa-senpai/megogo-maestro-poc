@@ -1,0 +1,7 @@
+appId: ua.practice.cinema
+---
+- assertVisible: Зараз на ТБ
+- assertVisible:
+    id: card-sport
+- assertNotVisible:
+    id: "card-(orbit|shadow|fox|summer)"

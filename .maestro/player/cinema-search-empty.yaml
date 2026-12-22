@@ -1,0 +1,21 @@
+appId: ua.practice.cinema
+name: C06 Порожній результат і очищення запиту
+tags: [smoke]
+---
+- launchApp:
+    stopApp: true
+- runFlow:
+    file: subflows/search.yaml
+    env:
+      ENTRY: tab-search
+      QUERY: zzz999
+- assertVisible:
+    id: empty
+    text: Нічого не знайдено
+- assertNotVisible:
+    id: "card-.*"
+- tapOn:
+    id: search-input
+- eraseText: 6
+- hideKeyboard
+- runFlow: subflows/catalog.yaml

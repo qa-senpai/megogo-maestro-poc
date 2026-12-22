@@ -1,0 +1,22 @@
+appId: ua.practice.cinema
+name: C17 Закриття активного плеєра і повторне відкриття
+tags: [regression]
+---
+- launchApp:
+    stopApp: true
+- runFlow: subflows/start-player.yaml
+- assertVisible:
+    id: timeline
+    text: '[1-9][0-9]?[\s\p{Zs}]*%'
+- tapOn:
+    id: back
+- runFlow:
+    file: subflows/details.yaml
+    env:
+      SOURCE: hero-orbit
+      TITLE: Орбіта
+- assertNotVisible:
+    id: pause
+- assertVisible:
+    id: timeline
+    text: '0[\s\p{Zs}]*%'

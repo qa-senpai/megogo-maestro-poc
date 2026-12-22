@@ -1,0 +1,27 @@
+appId: ua.practice.cinema
+name: C11 Скидання банера після зміни категорії
+tags: [regression]
+---
+- launchApp:
+    stopApp: true
+- runFlow:
+    file: subflows/next-hero.yaml
+    env:
+      CURRENT: hero-orbit
+      NEXT: hero-shadow
+- runFlow:
+    file: subflows/next-hero.yaml
+    env:
+      CURRENT: hero-shadow
+      NEXT: hero-fox
+- tapOn:
+    id: filter-Фільми
+- assertNotVisible:
+    id: "hero-.*"
+- tapOn:
+    id: filter-Усе
+- runFlow:
+    file: subflows/details.yaml
+    env:
+      SOURCE: hero-orbit
+      TITLE: Орбіта

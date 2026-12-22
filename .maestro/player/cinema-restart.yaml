@@ -1,0 +1,47 @@
+appId: ua.practice.cinema
+name: C16 Скидання стану після перезапуску процесу
+tags: [regression]
+---
+- launchApp:
+    stopApp: true
+- runFlow:
+    file: subflows/details.yaml
+    env:
+      SOURCE: hero-orbit
+      TITLE: Орбіта
+- runFlow: subflows/save.yaml
+- tapOn:
+    id: tab-saved
+- assertVisible:
+    id: card-orbit
+- runFlow:
+    file: subflows/search.yaml
+    env:
+      ENTRY: tab-search
+      QUERY: zzz999
+- assertVisible:
+    id: empty
+    text: Нічого не знайдено
+# Перевіряємо саме перезапуск процесу без clearState.
+- launchApp:
+    stopApp: true
+- assertVisible:
+    id: hero-orbit
+- tapOn:
+    id: tab-saved
+- runFlow: subflows/empty-saved.yaml
+- tapOn:
+    id: tab-search
+- assertVisible:
+    id: search-input
+    text: Назва фільму або серіалу
+- runFlow: subflows/catalog.yaml
+- tapOn:
+    id: tab-home
+- runFlow:
+    file: subflows/details.yaml
+    env:
+      SOURCE: hero-orbit
+      TITLE: Орбіта
+- assertVisible:
+    id: add-favorite

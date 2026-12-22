@@ -1,0 +1,61 @@
+appId: ua.practice.cinema
+name: C01–C04 Головна, плеєр і обране
+tags: [smoke]
+---
+- launchApp:
+    stopApp: true
+# C01
+- assertVisible:
+    id: hero-orbit
+- assertVisible: Популярне зараз
+- assertVisible:
+    id: tab-home
+- assertVisible:
+    id: tab-tv
+- assertVisible:
+    id: tab-search
+- assertVisible:
+    id: tab-saved
+- assertNotVisible:
+    id: search-input
+# C02
+- runFlow:
+    file: subflows/details.yaml
+    env:
+      SOURCE: hero-orbit
+      TITLE: Орбіта
+- assertVisible:
+    id: timeline
+- assertVisible:
+    id: add-favorite
+- assertNotVisible:
+    id: pause
+# C03
+- tapOn:
+    id: play
+- assertVisible:
+    id: pause
+- assertNotVisible:
+    id: play
+- tapOn:
+    id: pause
+- assertVisible:
+    id: play
+- assertNotVisible:
+    id: pause
+# C04
+- runFlow: subflows/save.yaml
+- tapOn:
+    id: tab-saved
+- runFlow:
+    file: subflows/details.yaml
+    env:
+      SOURCE: card-orbit
+      TITLE: Орбіта
+- tapOn:
+    id: remove-favorite
+- assertVisible:
+    id: add-favorite
+- tapOn:
+    id: back
+- runFlow: subflows/empty-saved.yaml

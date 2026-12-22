@@ -1,0 +1,8 @@
+appId: ua.practice.cinema
+---
+- assertVisible:
+    id: card-shadow
+- assertNotVisible:
+    id: "card-(orbit|fox|sport|summer)"
+- assertNotVisible:
+    id: "hero-.*"
